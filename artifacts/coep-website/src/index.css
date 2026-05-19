@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+/* COEP Brand Colors */
+:root {
+  --coep-gold: #C9A227;
+  --coep-gold-light: #E8C42A;
+  --coep-red: #B22222;
+  --coep-red-dark: #8B0000;
+  --coep-white: #FFFFFF;
+  --coep-black: #111111;
+  --coep-dark-grey: #2D2D2D;
+  --coep-mid-grey: #555555;
+  --coep-light-grey: #F5F5F5;
+  --coep-section-grey: #EEEEEE;
+  --coep-cobalt: #1A237E;
+  --coep-midnight: #0A0A0A;
+
+  /* Theme tokens */
+  --background: 0 0% 100%;
+  --foreground: 0 0% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 7%;
+  --primary: 0 64% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 20%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 43 67% 47%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 64% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 88%;
+  --input: 0 0% 90%;
+  --ring: 0 64% 40%;
+
+  --app-font-sans: 'Inter', system-ui, sans-serif;
+  --app-font-serif: 'Libre Baskerville', Georgia, serif;
+  --app-font-mono: 'Courier New', monospace;
+  --radius: 0.5rem;
+
+  /* Legacy font variables for compatibility */
+  --font-heading: "Cinzel", Georgia, serif;
+  --font-nav: "Inter", system-ui, sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+  --font-card: "Libre Baskerville", Georgia, serif;
+  --font-label: "Manrope", system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-mono: "Courier New", monospace;
+
+  /* COEP brand legacy */
+  --color-cobalt: #1a237e;
+  --color-deep-blue: #0f3399;
+  --color-midnight: #0A0A0A;
+  --color-gold: #C9A227;
+
+  /* Elevation */
+  --elevate-1: rgba(0,0,0,.03);
+  --elevate-2: rgba(0,0,0,.08);
+  --button-outline: rgba(0,0,0,.10);
+  --badge-outline: rgba(0,0,0,.05);
+  --opaque-button-border-intensity: -8;
+
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+  --card-border: hsl(var(--border));
+  --popover-border: hsl(var(--border));
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 0 0% 7%;
+  --sidebar-border: 0 0% 88%;
+  --sidebar-primary: 0 64% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 43 67% 47%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 0 64% 40%;
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+  html { scroll-behavior: smooth; }
+}
+
+/* ── Typography system ── */
+.font-cinzel { font-family: var(--font-heading); }
+.font-inter { font-family: var(--font-nav); }
+.font-source { font-family: var(--font-body); }
+.font-baskerville { font-family: var(--font-card); }
+.font-manrope { font-family: var(--font-label); }
+
+.typo-hero-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.typo-section-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.typo-card-heading {
+  font-family: var(--font-card);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.typo-nav {
+  font-family: var(--font-nav);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.typo-section-label {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.typo-body {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.typo-btn {
+  font-family: var(--font-nav);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.typo-footer-heading {
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.typo-footer-body {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(178, 34, 34, 0.3); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(178, 34, 34, 0.6); }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Animations ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 0.6s ease both; }
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in-left { animation: slide-in-left 0.6s ease both; }
+
+/* ── Hero slider ── */
+.hero-slide { transition: opacity 0.8s ease, transform 0.8s ease; }
+.hero-dot { transition: all 0.3s ease; }
+
+/* ── Section backgrounds ── */
+.section-white { background-color: #FFFFFF; }
+.section-grey { background-color: #F2F2F2; }
+
+/* ── Hover effects ── */
+.hover-elevate { position: relative; z-index: 0; }
+.hover-elevate::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 999;
+  transition: background 0.15s;
+}
+.hover-elevate:hover::after { background-color: var(--elevate-1); }
