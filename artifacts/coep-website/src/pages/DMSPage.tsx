@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 const GOLD = "#C9A227";
 const RED = "#B22222";
 const COBALT = "#1A237E";
+const DARK = "#111111";
 
 const DMS_BREADCRUMBS = [
   { label: "Home", to: "/" },
@@ -33,9 +34,9 @@ const QUICK_NAV = [
 interface DmsSlide { image: string; fallbackGradient: string; subtitle: string; }
 const DMS_SLIDES: DmsSlide[] = [
   {
-    image: "/assets/generated/dms-hero-bg.dim_1600x900.jpg",
+    image: "/assets/dms-mba-journey.jpg",
     fallbackGradient: "linear-gradient(135deg, #1A237E 0%, #081E5C 100%)",
-    subtitle: "Shaping business leaders at the intersection of management excellence and engineering innovation.",
+    subtitle: "Your MBA journey at COEP — from foundational management concepts to transformative leadership.",
   },
   {
     image: "/assets/generated/dms-building.dim_1200x600.jpg",
@@ -43,7 +44,7 @@ const DMS_SLIDES: DmsSlide[] = [
     subtitle: "A premier MBA program with deep industry connections and a 95%+ placement record.",
   },
   {
-    image: "/assets/dms-hero-bg.png",
+    image: "/assets/generated/dms-hero-bg.dim_1600x900.jpg",
     fallbackGradient: "linear-gradient(135deg, #B22222 0%, #1A237E 100%)",
     subtitle: "Join a community of innovators, thinkers, and leaders — rooted in 172 years of excellence.",
   },
@@ -249,8 +250,8 @@ function DmsMiniNav() {
                     className="px-4 py-1.5 rounded-full text-sm font-semibold font-inter whitespace-nowrap transition-all duration-200 flex-shrink-0"
                     style={{
                       background: isActive ? RED : "transparent",
-                      color: isActive ? "white" : COBALT,
-                      border: isActive ? "none" : `1px solid rgba(26, 35, 126, 0.2)`,
+                      color: isActive ? "white" : DARK,
+                      border: isActive ? "none" : `1px solid rgba(0,0,0,0.15)`,
                     }}
                   >
                     {item.label}

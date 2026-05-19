@@ -24,6 +24,61 @@ const DARK_GREY = "#2D2D2D";
 const SUB_RIBBON_BG = "#0A0A0A"; /* Black sub-ribbon */
 const NAV_BG = "#1A1A1A";        /* Near-black nav */
 
+/* ─── Quick Links Ribbon (very top, white) ──────────────────────── */
+const QUICK_LINKS = [
+  { label: "MIS Login", href: "https://mis.coeptech.ac.in", external: true },
+  { label: "RTI", href: "https://coeptech.ac.in/rti", external: true },
+  { label: "Tenders", href: "https://coeptech.ac.in/tenders", external: true },
+  { label: "Anti-Ragging", href: "#", external: false },
+  { label: "Grievance", href: "#", external: false },
+  { label: "Downloads", href: "#", external: false },
+  { label: "NAAC", href: "https://naac.gov.in", external: true },
+  { label: "NIRF", href: "https://www.nirfindia.org/", external: true },
+];
+
+function QuickLinksRibbon() {
+  return (
+    <div
+      className="hidden md:flex items-center justify-between w-full"
+      style={{
+        background: WHITE,
+        borderBottom: "1px solid rgba(0,0,0,0.09)",
+        height: "32px",
+        fontSize: "0.68rem",
+      }}
+    >
+      <div className="max-w-[1280px] mx-auto px-4 xl:px-8 w-full flex items-center justify-between">
+        <span
+          className="font-inter font-semibold tracking-wider uppercase"
+          style={{ color: RED, fontSize: "0.62rem", letterSpacing: "0.1em" }}
+        >
+          COEP Technological University — Est. 1854
+        </span>
+        <div className="flex items-center gap-0">
+          {QUICK_LINKS.map((link, i) => (
+            <span key={link.label} className="flex items-center">
+              {i > 0 && (
+                <span style={{ color: "rgba(0,0,0,0.2)", padding: "0 4px" }}>|</span>
+              )}
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="font-inter font-semibold transition-colors px-1.5 py-0.5"
+                style={{ color: "#444", letterSpacing: "0.04em" }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = RED; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = "#444"; }}
+              >
+                {link.label}
+              </a>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type NavLink = { label: string; href: string };
 type NavItem = {
   label: string;
@@ -220,7 +275,7 @@ function LogoBar({ collapsed }: { collapsed: boolean }) {
           data-testid="header-logo-link"
         >
           <img
-            src="/assets/coep-logo-new.jpg"
+            src="/assets/coep-logo-golden.jpg"
             alt="COEP Technological University crest"
             className="h-14 w-auto flex-shrink-0 object-contain"
             style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.15))" }}
@@ -602,6 +657,9 @@ export function Header() {
 
   return (
     <>
+      {/* Top White Quick-links Ribbon */}
+      <QuickLinksRibbon />
+
       <header
         ref={headerRef}
         className="sticky top-0 z-40 w-full"
@@ -627,7 +685,7 @@ export function Header() {
         >
           <Link to="/" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
             <img
-              src="/assets/coep-logo-new.jpg"
+              src="/assets/coep-logo-golden.jpg"
               alt="COEP"
               className="h-9 w-auto object-contain"
               onError={(e) => { e.currentTarget.style.display = "none"; }}

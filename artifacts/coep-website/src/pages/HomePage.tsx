@@ -581,7 +581,7 @@ function PortraitCarousel({ items, sectionId }: { items: (EventItem | NoticeItem
 /* Section heading helper */
 function SectionHead({ label, title, desc, light = false }: { label: string; title: string; desc?: string; light?: boolean }) {
   const { ref, visible } = useScrollReveal<HTMLDivElement>();
-  const textColor = light ? "#fff" : COBALT;
+  const textColor = light ? "#fff" : DARK;
   return (
     <div
       ref={ref}
@@ -592,9 +592,9 @@ function SectionHead({ label, title, desc, light = false }: { label: string; tit
         transition: "opacity 0.6s ease, transform 0.6s ease",
       }}
     >
-      <p className="typo-section-label mb-2" style={{ color: light ? "rgba(255,255,255,0.7)" : "#888" }}>{label}</p>
+      <p className="typo-section-label mb-2 font-semibold" style={{ color: light ? "rgba(255,255,255,0.7)" : RED }}>{label}</p>
       <h2 className="typo-section-headline" style={{ color: textColor }}>{title}</h2>
-      {desc && <p className="typo-body mt-2" style={{ color: light ? "rgba(255,255,255,0.65)" : "#666" }}>{desc}</p>}
+      {desc && <p className="typo-body mt-2" style={{ color: light ? "rgba(255,255,255,0.65)" : "#555" }}>{desc}</p>}
       <div style={{ marginTop: "0.75rem", height: 3, width: 56, background: GOLD, borderRadius: 2 }} />
     </div>
   );
@@ -906,7 +906,7 @@ function StatCountCard({ stat, index }: { stat: StatDef; index: number }) {
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     >
       <div className="absolute top-0 left-0 h-[3px] transition-all duration-500" style={{ width: hovered ? "100%" : "0%", background: GOLD }} />
-      <div className="font-cinzel font-bold mb-2" style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)", color: COBALT, lineHeight: 1 }}>
+      <div className="font-cinzel font-bold mb-2" style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)", color: DARK, lineHeight: 1 }}>
         {stat.prefix}{formatNum(count)}{stat.suffix}
       </div>
       <div className="typo-section-label mb-2" style={{ color: RED }}>{stat.label}</div>
@@ -924,8 +924,8 @@ function WhyCoepTech() {
         <div ref={ref} className="text-center mb-14"
           style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(20px)", transition: "opacity 0.6s ease, transform 0.6s ease" }}
         >
-          <p className="typo-section-label mb-3" style={{ color: "#888" }}>Our Legacy</p>
-          <h2 className="typo-section-headline" style={{ color: COBALT }}>Why COEP Technological University</h2>
+          <p className="typo-section-label mb-3 font-semibold" style={{ color: RED }}>Our Legacy</p>
+          <h2 className="typo-section-headline" style={{ color: DARK }}>Why COEP Technological University</h2>
           <p className="typo-body mt-3 text-gray-500">Shaping engineers and leaders since 1854</p>
           <div style={{ marginTop: "1.25rem", height: 3, width: 64, background: GOLD, borderRadius: 2, margin: "1.25rem auto 0" }} />
         </div>
